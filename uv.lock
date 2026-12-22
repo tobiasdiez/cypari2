@@ -1,6 +1,21 @@
 version = 1
 revision = 5
 requires-python = ">=3.13"
+resolution-markers = [
+    "sys_platform != 'ios'",
+    "sys_platform == 'ios'",
+]
+
+[manifest]
+members = [
+    "cypari2",
+    "cypari2-elldata",
+    "cypari2-galdata",
+    "cypari2-galpol",
+    "cypari2-nftables",
+    "cypari2-seadata",
+    "cypari2-seadata-small",
+]
 
 [[package]]
 name = "alabaster"
@@ -136,7 +151,17 @@ name = "cypari2"
 version = "2.2.9"
 source = { editable = "." }
 dependencies = [
+    { name = "cypari2-galdata" },
+    { name = "cypari2-seadata-small" },
     { name = "cysignals" },
+]
+
+[package.optional-dependencies]
+data = [
+    { name = "cypari2-elldata" },
+    { name = "cypari2-galpol" },
+    { name = "cypari2-nftables" },
+    { name = "cypari2-seadata" },
 ]
 
 [package.dev-dependencies]
@@ -156,7 +181,16 @@ doc = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "cysignals", specifier = ">=1.13.0" }]
+requires-dist = [
+    { name = "cypari2-elldata", marker = "extra == 'data'", editable = "data/projects/elldata" },
+    { name = "cypari2-galdata", editable = "data/projects/galdata" },
+    { name = "cypari2-galpol", marker = "extra == 'data'", editable = "data/projects/galpol" },
+    { name = "cypari2-nftables", marker = "extra == 'data'", editable = "data/projects/nftables" },
+    { name = "cypari2-seadata", marker = "extra == 'data'", editable = "data/projects/seadata" },
+    { name = "cypari2-seadata-small", editable = "data/projects/seadata-small" },
+    { name = "cysignals", specifier = ">=1.13.0" },
+]
+provides-extras = ["data"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -164,13 +198,49 @@ dev = [
     { name = "cibuildwheel", specifier = ">=4.3.5" },
     { name = "cysignals", specifier = ">=1.13.0" },
     { name = "cython", specifier = ">=3.1.4" },
-    { name = "meson", specifier = ">=1.9.0" },
-    { name = "meson-python", specifier = ">=0.18.0" },
+    { name = "meson", specifier = "==1.13.0" },
+    { name = "meson-python", specifier = "==0.22.1" },
     { name = "ninja", specifier = ">=1.13.0" },
     { name = "pkgconf", specifier = ">=2.4.3.post2" },
     { name = "pytest", specifier = ">=8.4.2" },
 ]
 doc = [{ name = "sphinx" }]
+
+[[package]]
+name = "cypari2-elldata"
+version = "20210301.1"
+source = { editable = "data/projects/elldata" }
+
+[[package]]
+name = "cypari2-galdata"
+version = "20080411.1"
+source = { editable = "data/projects/galdata" }
+
+[[package]]
+name = "cypari2-galpol"
+version = "20180625.1"
+source = { editable = "data/projects/galpol" }
+
+[[package]]
+name = "cypari2-nftables"
+version = "20080929.1"
+source = { editable = "data/projects/nftables" }
+
+[[package]]
+name = "cypari2-seadata"
+version = "20090618.1"
+source = { editable = "data/projects/seadata" }
+dependencies = [
+    { name = "cypari2-seadata-small" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "cypari2-seadata-small", editable = "data/projects/seadata-small" }]
+
+[[package]]
+name = "cypari2-seadata-small"
+version = "20090618.1"
+source = { editable = "data/projects/seadata-small" }
 
 [[package]]
 name = "cysignals"
@@ -365,25 +435,25 @@ wheels = [
 
 [[package]]
 name = "meson"
-version = "1.9.1"
+version = "1.13.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/48/d8/6c1dd1c740b7d5fd73a6ad67900a09e3dd6642013f58fa9e22ae6faaffc7/meson-1.9.1.tar.gz", hash = "sha256:4e076606f2afff7881d195574bddcd8d89286f35a17b4977a216f535dc0c74ac", size = 5083044, upload-time = "2025-11-13T00:38:38.509Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/03/4f/0791ef3439e8fb4c23bd300c877ee5f44609b8e5f27013aab25c78293e34/meson-1.13.0.tar.gz", hash = "sha256:9c689a80a73bd51d98868f463f3554a64e4def838a609c2bfd223f048b0c2d02", size = 2609310, upload-time = "2026-12-20T21:55:03.472Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9c/07/b48592d325cb86682829f05216e4efb2dc881762b8f1bafb48b57442307a/meson-1.9.1-py3-none-any.whl", hash = "sha256:f824ab770c041a202f532f69e114c971918ed2daff7ea56583d80642564598d0", size = 1030356, upload-time = "2025-09-22T18:39:37.458Z" },
+    { url = "https://files.pythonhosted.org/packages/c3/82/555c6632edbca6b5f76e37f1d82e9120a0bcad0f198a0180b6ed0fdcc10c/meson-1.13.0-py3-none-any.whl", hash = "sha256:7a0a42fbad2c72b18cfb78c6149e2005a8c425081380f7c6efdfd724afa389e2", size = 1142801, upload-time = "2026-12-20T21:55:00.6Z" },
 ]
 
 [[package]]
 name = "meson-python"
-version = "0.18.0"
+version = "0.22.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "meson" },
     { name = "packaging" },
     { name = "pyproject-metadata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/26/bd/fdb26366443620f1a8a4d4ec7bfa37d1fbbe7bf737b257c205bbcf95ba95/meson_python-0.18.0.tar.gz", hash = "sha256:c56a99ec9df669a40662fe46960321af6e4b14106c14db228709c1628e23848d", size = 95630, upload-time = "2025-05-05T10:13:56.889Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b4/40/343ae23722d5d66a7b94b752d1b194202640995296379333b274b1860871/meson_python-0.22.1.tar.gz", hash = "sha256:52c88628b0e5671592dc2306613fb5f6f3615fd24def059b9894f143b7f9a139", size = 121887, upload-time = "2026-10-01T23:17:15.251Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/28/58/66db620a8a7ccb32633de9f403fe49f1b63c68ca94e5c340ec5cceeb9821/meson_python-0.18.0-py3-none-any.whl", hash = "sha256:3b0fe051551cc238f5febb873247c0949cd60ded556efa130aa57021804868e2", size = 28420, upload-time = "2025-05-05T10:13:55.218Z" },
+    { url = "https://files.pythonhosted.org/packages/96/62/0c1cf20fe158b0e623e78acbf5fb6de5f1410a408f65f727e4090497627b/meson_python-0.22.1-py3-none-any.whl", hash = "sha256:258fde948cf45aab5df23fcc9e17a9050ee73d4e1002fe6cf86519f61c414778", size = 31271, upload-time = "2026-10-01T23:17:13.76Z" },
 ]
 
 [[package]]

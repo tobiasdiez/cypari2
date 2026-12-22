@@ -1,0 +1,22 @@
+[build-system]
+requires = ["meson-python==0.22.1", "meson==1.13.0"]
+build-backend = "mesonpy"
+
+[project]
+name = "cypari2-galdata"
+version = "20080411.1"
+description = "PARI Galois data for degrees 8 through 11"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE"]
+authors = [{name = "The PARI Group"}]
+maintainers = [{name = "SageMath developers", email = "sage-devel@googlegroups.com"}]
+dependencies = []
+
+[project.urls]
+Homepage = "https://pari.math.u-bordeaux.fr/packages.html"
+Repository = "https://github.com/sagemath/cypari2"
+
+[project.entry-points."cypari2.pari_data"]
+galdata = "cypari2_data._galdata:get_data_dir"
